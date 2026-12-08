@@ -1,3 +1,4 @@
+
 ---
 title: Bangla Banglish NLI Explainer
 emoji: 🔍
@@ -18,48 +19,31 @@ The backend (`app.py`) and the frontend (`static/`) run in the same Space.
 
 **Requirements:** your Hugging Face account email must be verified, and the account must be more than 30 days old.
 
-### 1. Upload the models to the Hub
+### 1. Models
 
-Each model is a separate model repo, named `<bangla|banglish>-<key>`.
-`<key>` is one of: `banglabert`, `xlmr`, `muril`, `banglabert_base`, `model5`
-
-```bash
-pip install -U huggingface_hub
-hf auth login
-hf upload YOUR_NAME/bangla-banglabert   ./path/to/bangla_banglabert_folder
-hf upload YOUR_NAME/banglish-banglabert ./path/to/banglish_banglabert_folder
-```
-
-Each folder must contain `config.json`, the weights, and the tokenizer files.
+The 10 trained models are hosted in separate public Hugging Face repositories under the username `Prarona`.
 
 ### 2. Create the Space
 
 New Space → SDK: **Gradio** → Hardware: **ZeroGPU**
 
-### 3. Upload the files
+### 3. Upload the application files
 
-From inside this folder:
-
-```bash
-hf upload YOUR_NAME/SPACE_NAME . . --repo-type space
-```
+Upload `app.py`, `requirements.txt`, `README.md`, `.gitignore`, and the `static/` folder.
 
 ### 4. Settings → Variables and secrets
 
-- Variable `HUB_USER` = your username
-- If the model repos are private, Secret `HF_TOKEN` = a read token
+- Variable `HUB_USER` = `Prarona` (the application already uses this as its default).
 
-Then restart the Space. The Logs tab will show `loaded ...` / `FAILED ...` for each model.
+Then restart the Space. Check the Logs tab for model loading messages.
 
 ## Running on your own computer
 
 ```bash
-pip install -r requirements.txt gradio==6.33.0
-python app.py        # http://localhost:7860
+pip install -r requirements.txt
+python app.py
 ```
-
-Put the models in `models/<bangla|banglish>/<key>/` folders.
 
 ## Limits
 
-A free account gets only a few minutes of GPU quota per day (5 minutes for logged-in users, 2 minutes for anonymous users). Don't use up the quota by over-testing before a demo or viva.
+Free ZeroGPU accounts have limited daily GPU usage. Avoid unnecessary repeated testing before a demo or viva.
