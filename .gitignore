@@ -1,0 +1,7 @@
+models/
+__pycache__/
+*.pyc
+venv/
+
+app_backup.py
+main.py

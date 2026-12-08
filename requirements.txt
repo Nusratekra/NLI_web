@@ -1,0 +1,6 @@
+transformers
+shap
+sentencepiece
+protobuf
+numpy
+safetensors
