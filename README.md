@@ -31,12 +31,6 @@ New Space → SDK: **Gradio** → Hardware: **ZeroGPU**
 
 Upload `app.py`, `requirements.txt`, `README.md`, `.gitignore`, and the `static/` folder.
 
-### 4. Settings → Variables and secrets
-
-- Variable `HUB_USER` = `Prarona` (the application already uses this as its default).
-
-Then restart the Space. Check the Logs tab for model loading messages.
-
 ## Running on your own computer
 
 ```bash
